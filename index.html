@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cold Caller Bootcamp — Andrews Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#F97316;
+  --orange-dark:#C2410C;
+  --black:#080808;
+  --dark:#0F1623;
+  --card:#161E2E;
+  --card2:#1E2A3E;
+  --white:#FFFFFF;
+  --gray:#8896A8;
+  --green:#10B981;
+  --gold:#F59E0B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(249,115,22,0.15);
+}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--white)}
+.nav-logo span{color:var(--orange)}
+.nav-btn{
+  background:var(--orange);color:var(--white);
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;
+  padding:0.6rem 1.6rem;border:none;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.1s;
+}
+.nav-btn:hover{background:var(--orange-dark);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(249,115,22,0.1) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* animated grain */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.35);
+  color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:0.4rem 1rem;margin-bottom:1.5rem;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.8rem,7vw,6.2rem);
+  line-height:0.92;letter-spacing:2px;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-size:1.05rem;color:var(--gray);line-height:1.75;margin-bottom:2rem;max-width:480px}
+.hero-checks{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:2.2rem}
+.hero-check{display:flex;align-items:center;gap:0.65rem;font-size:0.95rem;color:var(--white)}
+.hero-check span.icon{color:var(--green);font-size:1rem}
+.hero-cta-big{
+  display:inline-block;
+  background:var(--orange);color:var(--white);
+  font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;
+  padding:1rem 2.5rem;text-decoration:none;
+  transition:background 0.2s,transform 0.15s;
+  box-shadow:0 0 40px rgba(249,115,22,0.3);
+}
+.hero-cta-big:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 0 60px rgba(249,115,22,0.45)}
+.hero-note{margin-top:0.75rem;font-size:0.78rem;color:#4B5563}
+
+/* FORM CARD */
+.form-card{
+  background:var(--card);
+  border:1px solid rgba(249,115,22,0.2);
+  padding:2.2rem;
+  position:relative;
+}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange)}
+.form-card h2{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;margin-bottom:0.25rem}
+.form-card p{color:var(--gray);font-size:0.88rem;margin-bottom:1.4rem}
+.form-group{margin-bottom:0.9rem}
+.form-group label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:0.35rem}
+.form-group input,.form-group select{
+  width:100%;background:#0A111D;border:1px solid #1E2A3E;
+  color:var(--white);padding:0.75rem 1rem;font-size:0.95rem;
+  font-family:'DM Sans',sans-serif;outline:none;
+  transition:border-color 0.2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--orange)}
+.form-group select option{background:#0A111D}
+.btn-submit{
+  width:100%;background:var(--orange);color:var(--white);
+  font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;
+  padding:0.95rem;border:none;cursor:pointer;margin-top:0.4rem;
+  transition:background 0.2s,transform 0.1s;
+}
+.btn-submit:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.btn-submit.success{background:var(--green);cursor:default}
+.form-note{text-align:center;font-size:0.75rem;color:#374151;margin-top:0.65rem}
+
+/* STATS */
+.stats{background:var(--orange);padding:1.8rem 2rem}
+.stats-inner{display:flex;justify-content:center;gap:4rem;max-width:900px;margin:0 auto;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1}
+.stat-label{font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-top:0.2rem}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.eyebrow{display:inline-block;color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.65rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:2px;line-height:1;margin-bottom:0.85rem}
+.section-sub{color:var(--gray);font-size:1.05rem;line-height:1.75;max-width:580px;margin-bottom:3rem}
+
+/* HOW IT WORKS */
+.how-bg{background:var(--dark)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.step{background:var(--card);border:1px solid #1E2A3E;padding:2rem;position:relative;transition:border-color 0.2s,transform 0.2s}
+.step:hover{border-color:var(--orange);transform:translateY(-3px)}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(249,115,22,0.12);line-height:1;margin-bottom:0.4rem}
+.step-icon{font-size:2rem;margin-bottom:0.65rem}
+.step h3{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:1px;margin-bottom:0.65rem}
+.step p{color:var(--gray);font-size:0.93rem;line-height:1.65}
+
+/* CURRICULUM */
+.days{display:flex;flex-direction:column;gap:0.85rem}
+.day{display:grid;grid-template-columns:130px 1fr;background:var(--card);border:1px solid #1E2A3E;overflow:hidden;transition:border-color 0.2s}
+.day:hover{border-color:var(--orange)}
+.day-label{background:var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem 0.75rem}
+.day-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--white);line-height:1}
+.day-name{font-size:0.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.8);text-align:center;margin-top:0.2rem}
+.day-content{padding:1.2rem 1.75rem}
+.day-content h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;margin-bottom:0.45rem}
+.day-pills{display:flex;flex-wrap:wrap;gap:0.4rem}
+.pill{background:#0A111D;border:1px solid #1E2A3E;color:var(--gray);font-size:0.75rem;padding:0.25rem 0.65rem}
+
+/* GIVEAWAY */
+.giveaway-bg{background:linear-gradient(135deg,#0F1623 0%,#1A1000 100%)}
+.giveaway-card{
+  background:var(--card);border:2px solid var(--gold);
+  padding:3rem;text-align:center;position:relative;overflow:hidden;
+  max-width:700px;margin:0 auto;
+}
+.giveaway-card::before{content:'🎟️';position:absolute;right:-20px;top:-20px;font-size:8rem;opacity:0.06}
+.giveaway-tag{background:var(--gold);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:2px;padding:0.3rem 1rem;display:inline-block;margin-bottom:1.25rem}
+.giveaway-card h2{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:2px;color:var(--gold);margin-bottom:0.5rem}
+.giveaway-card p{color:var(--gray);font-size:1rem;line-height:1.7;max-width:480px;margin:0 auto 1.5rem}
+.giveaway-rule{background:#0A111D;border-left:3px solid var(--gold);padding:0.75rem 1.25rem;text-align:left;font-size:0.9rem;color:var(--white);margin-bottom:0.5rem}
+.giveaway-rule strong{color:var(--gold)}
+
+/* FOR WHO */
+.who-bg{background:var(--dark)}
+.who-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.who-card{background:var(--card);border:1px solid #1E2A3E;padding:2rem;text-align:center;transition:border-color 0.2s,transform 0.2s}
+.who-card:hover{border-color:var(--orange);transform:translateY(-3px)}
+.who-icon{font-size:2.5rem;margin-bottom:1rem}
+.who-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:1px;margin-bottom:0.65rem}
+.who-card p{color:var(--gray);font-size:0.9rem;line-height:1.65}
+
+/* FINAL CTA */
+.cta-final{background:var(--orange);text-align:center;padding:5rem 2rem;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0.15) 0%,transparent 70%);pointer-events:none}
+.cta-final h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:3px;color:var(--white);line-height:1;margin-bottom:0.85rem;position:relative}
+.cta-final p{color:rgba(255,255,255,0.85);font-size:1.1rem;margin-bottom:2rem;position:relative}
+.cta-btn-dark{display:inline-block;background:var(--black);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;padding:1.1rem 3rem;text-decoration:none;transition:background 0.2s,transform 0.15s;position:relative}
+.cta-btn-dark:hover{background:#1a1a1a;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid #111;padding:2rem;text-align:center;color:#2D3748;font-size:0.82rem}
+footer a{color:var(--orange);text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-left{animation:fadeUp 0.8s ease both}
+.form-card{animation:fadeUp 0.8s 0.15s ease both}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.steps,.who-cards{grid-template-columns:1fr}
+  .stats-inner{gap:2rem}
+  .day{grid-template-columns:100px 1fr}
+  nav{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ANDREWS <span>MARKETING</span></div>
+  <a href="#signup" class="nav-btn">SIGN UP FREE</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="live-dot"></span> Registration Now Open</div>
+      <h1>COLD CALLER<br/><em>BOOTCAMP</em></h1>
+      <p class="hero-sub">5 days of live Zoom training built on Alex Hormozi's $100M framework. Learn the scripts, handle every objection, and get access to our Discord server where fresh leads drop every single morning.</p>
+      <div class="hero-checks">
+        <div class="hero-check"><span class="icon">✅</span> Free to join — no credit card</div>
+        <div class="hero-check"><span class="icon">✅</span> Live Zoom sessions — not pre-recorded</div>
+        <div class="hero-check"><span class="icon">✅</span> Daily leads in the Andrews Marketing Discord after</div>
+        <div class="hero-check"><span class="icon">✅</span> $250 StubHub giveaway — most meetings booked in 30 days wins</div>
+      </div>
+      <a href="#signup" class="hero-cta-big">CLAIM YOUR FREE SPOT →</a>
+      <p class="hero-note">🔒 No spam. Ever. You'll get Zoom details by email.</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card" id="signup">
+      <h2>CLAIM YOUR SPOT</h2>
+      <p>Fill out below. No payment. No fluff. Just show up.</p>
+      <form action="https://formspree.io/f/xjgadzkr" method="POST" id="bootcampForm">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="First Name" placeholder="John" required/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="Last Name" placeholder="Smith" required/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="Email" placeholder="john@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="Phone Number" placeholder="+1 (555) 000-0000" required/>
+        </div>
+        <div class="form-group">
+          <label>Experience Level</label>
+          <select name="Experience Level" required>
+            <option value="">Select one...</option>
+            <option>Complete beginner — never cold called</option>
+            <option>Some experience — less than 6 months</option>
+            <option>Experienced — 6+ months of cold calling</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">SIGN ME UP — IT'S FREE →</button>
+        <p class="form-note">🔒 Zero spam. Zoom link arrives by email within minutes.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Live Training Days</div></div>
+    <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Cost to Join</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Daily Leads in Discord</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Day Giveaway Window</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg">
+  <div class="section-inner">
+    <span class="eyebrow reveal">The Process</span>
+    <h2 class="section-title reveal">HOW IT WORKS</h2>
+    <p class="section-sub reveal">Three steps. No gatekeeping. No upsells. Real training and real leads.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <h3>Register Free</h3>
+        <p>Sign up above. No credit card. No payment. You'll get a confirmation with the Zoom link instantly.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎓</div>
+        <h3>Complete the Bootcamp</h3>
+        <p>Attend all 5 live Zoom sessions. Scripts, objections, value equation, closing — built on Hormozi's $100M framework.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">📲</div>
+        <h3>Enter the Discord</h3>
+        <p>Get your invite to the Andrews Marketing Discord. Leads drop every morning. Work them, close them, win.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section>
+  <div class="section-inner">
+    <span class="eyebrow reveal">The Curriculum</span>
+    <h2 class="section-title reveal">5-DAY BREAKDOWN</h2>
+    <p class="section-sub reveal">Every session is live on Zoom. Each day builds on the last. By Day 5 you are ready to work leads.</p>
+    <div class="days">
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">1</div><div class="day-name">Mindset & The Offer</div></div>
+        <div class="day-content">
+          <h3>🧠 Make Them Feel Stupid Saying No</h3>
+          <div class="day-pills"><span class="pill">Hormozi Offer Framework</span><span class="pill">Pre-call routine</span><span class="pill">Identity before activity</span><span class="pill">Rejection mindset</span></div>
+        </div>
+      </div>
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">2</div><div class="day-name">The Value Equation</div></div>
+        <div class="day-content">
+          <h3>📈 Why They Say Yes Before You Ask</h3>
+          <div class="day-pills"><span class="pill">Dream outcome</span><span class="pill">Likelihood of achievement</span><span class="pill">Time to result</span><span class="pill">Effort & sacrifice</span></div>
+        </div>
+      </div>
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">3</div><div class="day-name">Script Architecture</div></div>
+        <div class="day-content">
+          <h3>📞 Build the Call That Converts</h3>
+          <div class="day-pills"><span class="pill">The open</span><span class="pill">Pattern interrupt</span><span class="pill">The qualify</span><span class="pill">Outcome delivery</span><span class="pill">The ask</span></div>
+        </div>
+      </div>
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">4</div><div class="day-name">Objection Handling</div></div>
+        <div class="day-content">
+          <h3>🔥 Every No Is a Question</h3>
+          <div class="day-pills"><span class="pill">A.C.E. framework</span><span class="pill">Top 5 objections</span><span class="pill">Stacked objections</span><span class="pill">Live drill</span></div>
+        </div>
+      </div>
+      <div class="day reveal" style="border-color:#1E2A3E">
+        <div class="day-label" style="background:#0F1623"><div class="day-num" style="color:var(--orange)">5</div><div class="day-name" style="color:var(--gray)">Closing & Discord</div></div>
+        <div class="day-content">
+          <h3>🎣 The Money Is in the Follow-Up</h3>
+          <div class="day-pills"><span class="pill">5-touch sequence</span><span class="pill">Closing lines</span><span class="pill">Discord welcome</span><span class="pill" style="border-color:var(--gold);color:var(--gold)">$250 giveaway — 30 days</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIVEAWAY -->
+<section class="giveaway-bg">
+  <div class="section-inner">
+    <div class="giveaway-card reveal">
+      <span class="giveaway-tag">🎟️ SURPRISE GIVEAWAY — DAY 5</span>
+      <h2>$250 STUBHUB<br/>GIFT CARD</h2>
+      <p>A game. A concert. A night out. Your choice — compliments of Andrews Marketing. One winner. Announced live on Day 5.</p>
+      <div class="giveaway-rule"><strong>How to win:</strong> Book the most meetings in your first 30 days inside the Discord. Log every booking in #accountability.</div>
+      <div class="giveaway-rule"><strong>The rule:</strong> No luck. No lottery. Most meetings booked over 30 days takes the $250 home.</div>
+      <div class="giveaway-rule"><strong>Works anywhere:</strong> Sports, concerts, shows — StubHub works nationwide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="who-bg">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Who Is This For</span>
+    <h2 class="section-title reveal">THIS IS FOR YOU IF...</h2>
+    <p class="section-sub reveal">Doesn't matter where you're starting from. The bootcamp meets you there.</p>
+    <div class="who-cards">
+      <div class="who-card reveal">
+        <div class="who-icon">🌱</div>
+        <h3>Complete Beginners</h3>
+        <p>Never picked up the phone for sales? Good. We build your foundation from scratch with no bad habits to undo.</p>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-icon">⚡</div>
+        <h3>Callers Leveling Up</h3>
+        <p>Already calling but struggling with objections, consistency, or closing? This sharpens everything and gives you a repeatable system.</p>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-icon">🎯</div>
+        <h3>B2B Sales Hunters</h3>
+        <p>Ready to work real leads every day? The Discord is built for callers who want volume, consistency, and real opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="cta-final">
+  <h2>STOP WAITING.<br/>START CALLING.</h2>
+  <p>Free training. Real leads. $250 on the line. What are you waiting for?</p>
+  <a href="#signup" class="cta-btn-dark">CLAIM YOUR FREE SPOT →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Andrews Marketing — <a href="tel:5613567001">561-356-7001</a> — andrewsmarketingco.com</p>
+  <p style="margin-top:0.4rem">Palm Beach County, FL</p>
+</footer>
+
+<script>
+// Handle Formspree submission with success state
+const form = document.getElementById('bootcampForm');
+const btn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  btn.textContent = 'SENDING...';
+  btn.disabled = true;
+
+  const data = new FormData(form);
+
+  try {
+    const response = await fetch('https://formspree.io/f/xjgadzkr', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.innerHTML = `
+        <div style="text-align:center;padding:2rem 0">
+          <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:#10B981;margin-bottom:0.75rem">YOU ARE IN.</h3>
+          <p style="color:#9CA3AF;font-size:1rem;line-height:1.7">Check your email — we will send your Zoom link shortly.<br/>Get ready. Bootcamp starts soon.</p>
+        </div>
+      `;
+    } else {
+      btn.textContent = 'SIGN ME UP — IT\'S FREE →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  } catch (err) {
+    btn.textContent = 'SIGN ME UP — IT\'S FREE →';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
+  }
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible') }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
